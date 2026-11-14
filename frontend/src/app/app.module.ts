@@ -62,6 +62,7 @@ import { UpdateDateRangeComponent } from './components/daily-status/update-date-
 import { ReportReviewComponent } from './components/daily-status/report-review/report-review.component';
 import { ReportDialogComponent } from './components/daily-status/report-dialog/report-dialog.component';
 import { TicketListComponent } from './components/ticket-list/ticket-list.component';
+import { TicketFormComponent } from './components/ticket-form/ticket-form.component';
 
 @NgModule({
     declarations: [
@@ -77,7 +78,8 @@ import { TicketListComponent } from './components/ticket-list/ticket-list.compon
       UpdateDateRangeComponent,
       ReportReviewComponent,
       ReportDialogComponent,
-      TicketListComponent
+      TicketListComponent,
+      TicketFormComponent
     ],
     exports: [],
     bootstrap: [AppComponent],

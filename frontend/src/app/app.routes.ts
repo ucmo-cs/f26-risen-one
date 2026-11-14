@@ -4,6 +4,7 @@ import { HomeComponent } from './components/home/home.component';
 import { LoginComponent } from './components/login/login.component';
 import { NgModel } from '@angular/forms';
 import { NgModule } from '@angular/core';
+import { TicketFormComponent } from './components/ticket-form/ticket-form.component';
 import { DailyStatusComponent } from './components/daily-status/daily-status.component';
 
 export const routes: Routes = [
@@ -14,7 +15,8 @@ export const routes: Routes = [
     path: 'daily-status',
     component: DailyStatusComponent
   },
-  { path: 'tickets', component: TicketListComponent }
+  { path: 'tickets', component: TicketListComponent },
+  { path: 'submit-ticket', component: TicketFormComponent }
   ];
 
   @NgModule({

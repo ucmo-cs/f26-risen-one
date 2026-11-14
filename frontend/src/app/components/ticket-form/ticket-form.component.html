@@ -1,0 +1,59 @@
+
+<div class="ticket-form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        Submit a Support Ticket
+      </mat-card-title>
+      <mat-card-subtitle>
+        Describe your issue below. (Both fields required.)
+      </mat-card-subtitle>
+
+    </mat-card-header>
+
+    <mat-card-content>
+      <form #ticketForm="ngForm"
+            (ngSubmit)="submitTicket()">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Ticket Title</mat-label>
+
+          <input
+            matInput
+            name="title"
+            [(ngModel)]="ticket.title"
+            required
+            maxlength="150"
+            placeholder="Briefly describe the issue">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Description of the issue.</mat-label>
+
+          <textarea
+            matInput
+            name="description"
+            [(ngModel)]="ticket.description"
+            required
+            rows="6"
+            placeholder="Describe the problem">
+          </textarea>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="ticketForm.invalid">
+          Submit Ticket
+        </button>
+
+      </form>
+
+      <p *ngIf="submitted" class="success-message">
+        Form validated successfully!
+        Ticket data logged to console.
+      </p>
+    </mat-card-content>
+  </mat-card>
+</div>
