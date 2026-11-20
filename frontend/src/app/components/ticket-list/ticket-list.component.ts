@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { TicketService } from '../../services/ticket.service';
+import { Ticket } from '../../models/ticket.model';
 
 @Component({
   selector: 'app-ticket-list',
@@ -14,4 +16,7 @@ export class TicketListComponent {
     { number: 8, title: 'Email issue', status: 'In Progress' },
     { number: 9, title: 'Test ticket from AWS', status: 'To Do' }
   ];
+
+  constructor(private ticketService: TicketService) {}
+
 }

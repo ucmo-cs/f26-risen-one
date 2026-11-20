@@ -54,6 +54,10 @@
         Form validated successfully!
         Ticket data logged to console.
       </p>
+
+      <p *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </p>
     </mat-card-content>
   </mat-card>
 </div>
