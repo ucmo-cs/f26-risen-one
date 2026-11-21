@@ -3,6 +3,10 @@
   <h1>Support Tickets</h1>
   <p>View and track submitted support requests.</p>
 
+  <p *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </p>
+
   <table>
     <thead>
       <tr>

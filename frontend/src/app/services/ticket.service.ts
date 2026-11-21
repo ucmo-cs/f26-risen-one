@@ -19,7 +19,7 @@ export class TicketService {
 
   createTicket(ticket: CreateTicketRequest): Observable<CreateTicketResponse> {
     return this.http.post<CreateTicketResponse>(
-        'https://example.com/api/tickets',
+        'https://zubqh3tqz9.execute-api.us-east-1.amazonaws.com/dev/tickets',
         ticket
     );
   }

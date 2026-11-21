@@ -27,10 +27,6 @@ export class TicketFormComponent {
     return;
   }
 
-  console.log('Ticket submitted:', this.ticket);
-
-
-
   this.submitted = false;
   this.errorMessage = '';
 
@@ -38,6 +34,11 @@ export class TicketFormComponent {
       next: (response) => {
         console.log('Ticket created successfully!', response);
         this.submitted = true;
+
+        this.ticket = {
+          title: '',
+          description: ''
+        };
       },
       error: (error) => {
         this.errorMessage = 'Unable to submit a ticket.';
