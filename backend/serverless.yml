@@ -96,24 +96,24 @@ functions:
           path: login
           method: post
           cors: true
-
   readTickets:
     handler: src/handlers/read-tickets.handler
     environment:
       GITHUB_TOKEN: ${ssm:/f26-risen-one/dev/github-token}
-      # events:
-      #  - http:
-      #     path: tickets
-      #     method: get
-      #     cors: true
-
-  
+    events:
+      - http:
+          path: tickets
+          method: get
+          cors: true
   createTicket:
     handler: src/handlers/create-tickets.handler
     environment:
       GITHUB_TOKEN: ${ssm:/f26-risen-one/dev/github-token}
-
-
+    events:
+      - http:
+          path: tickets
+          method: post
+          cors: true
   importData:
     handler: src/handlers/import-data.handler
     environment:

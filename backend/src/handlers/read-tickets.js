@@ -1,7 +1,17 @@
 
 const PROJECT_ID = "PVT_kwHODmpth84Bp8lO";
 
-exports.handler = async () => {
+exports.handler = async (event) => {
+
+  const origin = event.headers?.origin || event.headers?.Origin;
+
+  const allowedOrigins = [
+    'http://localhost:4200',
+    'http://senior-project-ticket-frontend.s3-website-us-east-1.amazonaws.com'
+  ];
+
+  const allowedOrigin = allowedOrigins.includes(origin) ? origin : '';
+
   const token = process.env.GITHUB_TOKEN;
 
   if (!token) {
@@ -100,7 +110,9 @@ exports.handler = async () => {
     return {
       statusCode: 200,
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": allowedOrigin,
+        "Vary": "Origin"
       },
       body: JSON.stringify({
         project: project.title,

@@ -32,10 +32,26 @@ async function githubRequest(query, variables, token) {
 }
 
 exports.handler = async (event) => {
+  const origin = event.headers?.origin || event.headers?.Origin;
+
+  const allowedOrigins = [
+    'http://localhost:4200',
+    'http://senior-project-ticket-frontend.s3-website-us-east-1.amazonaws.com'
+  ];
+
+  const allowedOrigin = allowedOrigins.includes(origin) ? origin : '';
+  
+  const responseHeaders = {
+  "Content-Type": "application/json",
+  "Access-Control-Allow-Origin": allowedOrigin,
+  "Vary": "Origin"
+  };
+
   const token = process.env.GITHUB_TOKEN;
 
   if (!token) {
     return {
+      headers: responseHeaders,
       statusCode: 500,
       body: JSON.stringify({ error: "GitHub token not configured" })
     };
@@ -44,15 +60,31 @@ exports.handler = async (event) => {
   let requestBody;
 
   try {
-    requestBody = typeof event.body === "string"
-      ? JSON.parse(event.body)
-      : event.body ?? event;
+    try {
+      requestBody = typeof event.body === "string"
+        ? JSON.parse(event.body)
+        : event.body ?? event;
+    } catch (error) {
+      return {
+        statusCode: 400,
+        headers: responseHeaders,
+        body: JSON.stringify({
+          error: "Invalid JSON in request body"
+        })
+      };
+    }
 
-    const title = requestBody.title?.trim();
-    const description = requestBody.description?.trim();
+  const title = typeof requestBody?.title === "string"
+      ? requestBody.title.trim()
+      : "";
+
+  const description = typeof requestBody?.description === "string"
+      ? requestBody.description.trim()
+      : "";
 
     if (!title || !description) {
       return {
+        headers: responseHeaders,
         statusCode: 400,
         body: JSON.stringify({
           error: "Title and description are required"
@@ -60,7 +92,17 @@ exports.handler = async (event) => {
       };
     }
 
-    // Step 1: Find the GitHub repository ID.
+    //Restricts number of characters (title: mx 200, desc: mx 5000)
+    if (title.length > 200 || description.length > 5000) {
+      return {
+        statusCode: 400,
+        headers: responseHeaders,
+        body: JSON.stringify({
+          error: "Title or description exceeds the character limit"
+        })
+      };
+    }
+
     const repoQuery = `
       query ($owner: String!, $name: String!) {
         repository(owner: $owner, name: $name) {
@@ -84,7 +126,6 @@ exports.handler = async (event) => {
       throw new Error("GitHub repository not found");
     }
 
-    // Step 2: Create a GitHub Issue.
     const createIssueMutation = `
       mutation ($repositoryId: ID!, $title: String!, $body: String!) {
         createIssue(input: {
@@ -114,7 +155,6 @@ exports.handler = async (event) => {
 
     const issue = issueData.createIssue.issue;
 
-    // Step 3: Add the issue to your Project board.
     const addToProjectMutation = `
       mutation ($projectId: ID!, $contentId: ID!) {
         addProjectV2ItemById(input: {
@@ -139,9 +179,7 @@ exports.handler = async (event) => {
 
     return {
       statusCode: 201,
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: responseHeaders,
       body: JSON.stringify({
         message: "Ticket created successfully",
         issue: {
@@ -157,6 +195,7 @@ exports.handler = async (event) => {
     console.error("Create ticket failed:", error);
 
     return {
+      headers: responseHeaders,
       statusCode: 500,
       body: JSON.stringify({
         error: "Failed to create ticket"
