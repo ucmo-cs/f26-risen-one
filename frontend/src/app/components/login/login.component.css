@@ -91,6 +91,12 @@ mat-card {
     flex-direction: column;
 }
 
+.error-message {
+  color: #c62828;
+  text-align: center;
+  margin-top: 12px;
+}
+
 .form-group {
     display: flex;
     align-items: center;

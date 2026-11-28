@@ -15,37 +15,44 @@ interface previousRequest {
   providers: [provideNativeDateAdapter()],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
-  standalone: false,
-  template: `
-  <input type="text" [(ngModel)]="username" placeholder="Username">
-  <input type="password" [(ngModel)]="password" placeholder="Password">
-  <button (click)="login()">Login</button>
-`
+  standalone: false
 })
+
 export class LoginComponent {
-  username: string = ''; // Initialize with an empty string
-  password: string = ''; // Initialize with an empty string
+  email: string = ''; 
+  password: string = ''; 
+  errorMessage: string = ''; 
 
   constructor(private authService: AuthService, private router: Router) { }
 
   login() {
-    this.authService.login(this.username, this.password)
-      .subscribe({
-        next: (success) => {
-          if (success) {
-            // Navigate to home component if login is successful
-            this.router.navigate(['/home']);
-          } else {
-            // Handle login failure
-            console.error('Login failed');
-          }
-        },
-        error: (error) => {
-          // Handle login error
-          console.error('Login error:', error);
-        }
-      });
+  this.errorMessage = '';
+
+  if (!this.email.trim() || !this.password.trim()) {
+    this.errorMessage = 'Please enter your email and password.';
+    return;
   }
+
+  this.authService.login(this.email, this.password).subscribe({
+    next: (success) => {
+
+      console.log('Component received;', success);
+
+      if (success) {
+        this.router.navigate(['/home']);
+      } else {
+        this.errorMessage = 'Login failed.';
+      }
+    },
+    error: (error) => {
+      if (error.status === 401) {
+        this.errorMessage = 'Invalid email or password.';
+      } else {
+        this.errorMessage = 'Unable to log in. Please try again.';
+      }
+    }
+  });
+}
 }
 
 
