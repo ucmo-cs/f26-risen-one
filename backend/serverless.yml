@@ -16,6 +16,11 @@ provider:
             - !GetAtt UsersTable.Arn
             - !GetAtt ProjectsTable.Arn
             - !GetAtt DailyStatusTable.Arn
+        - Effect: Allow
+          Action:
+            - dynamodb:Scan
+          Resource:
+            - !GetAtt UsersTable.Arn
 
 plugins:
   - serverless-offline
@@ -120,11 +125,11 @@ functions:
       USERS_TABLE: users
       PROJECTS_TABLE: projects
       DAILY_STATUS_TABLE: dailyStatus
-    events:
-      - http:
-          path: import-data
-          method: post
-          cors: true
+    # events:
+    #   - http:
+    #       path: import-data
+    #       method: post
+    #       cors: true
 
   
 
