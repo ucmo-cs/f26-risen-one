@@ -21,6 +21,11 @@ provider:
             - dynamodb:Scan
           Resource:
             - !GetAtt UsersTable.Arn
+        - Effect: Allow
+          Action:
+            - s3:GetObject
+          Resource:
+            - arn:aws:s3:::senior-project-ticket-emails/*
 
 plugins:
   - serverless-offline
@@ -130,6 +135,15 @@ functions:
     #       path: import-data
     #       method: post
     #       cors: true
+  processEmail:
+  handler: src/handlers/process-email.handler
+  environment:
+    GITHUB_TOKEN: ${ssm:/f26-risen-one/dev/github-token}
+  events:
+    - s3:
+        bucket: senior-project-ticket-emails
+        event: s3:ObjectCreated:*
+        existing: true
 
   
 
