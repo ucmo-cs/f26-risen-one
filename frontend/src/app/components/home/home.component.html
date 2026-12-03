@@ -42,12 +42,18 @@
         <h5>CERTIFICATION & TRAINING</h5>
         <button class="button-black" mat-raised-button [routerLink]="'/certification'">View/Manage</button>
       </div>
-      <a class="home-card">
+      <div class="home-card">
         <mat-icon class="home-icon">help</mat-icon>
         <h5>PORTAL SUPPORT</h5>
-        <a class="button-black button-link" target="_blank" mat-raised-button href="">Request Enhancement</a>
-        <a class="button-black button-link" target="_blank" mat-raised-button href="">Report a Bug</a>
-      </a>
+        <button class="button-black" mat-raised-button
+          [routerLink]="'/submit-ticket'">
+          Create Ticket
+        </button>
+        <button class="button-black" mat-raised-button
+          [routerLink]="'/tickets'">
+          View Tickets
+        </button>
+      </div>
     </div>
   </div>
 </div>

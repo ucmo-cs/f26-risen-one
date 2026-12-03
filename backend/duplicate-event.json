@@ -1,0 +1,15 @@
+{
+    "Records": [
+        {
+            "s3": {
+                "bucket": {
+                    "name": "senior-project-ticket-emails"
+                },
+                "object": {
+                    "key": "test-email-integration.eml",
+                    "sequencer": "006B1072596A64300B"
+                }
+            }
+        }
+    ]
+}

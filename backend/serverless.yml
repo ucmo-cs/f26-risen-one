@@ -18,6 +18,13 @@ provider:
             - !GetAtt DailyStatusTable.Arn
         - Effect: Allow
           Action:
+            - dynamodb:GetItem
+            - dynamodb:PutItem
+            - dynamodb:UpdateItem
+          Resource:
+            - !GetAtt ProcessedEmailsTable.Arn
+        - Effect: Allow
+          Action:
             - dynamodb:Scan
           Resource:
             - !GetAtt UsersTable.Arn
@@ -32,6 +39,17 @@ plugins:
 
 resources:
   Resources:
+    ProcessedEmailsTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: processedEmails
+        AttributeDefinitions:
+          - AttributeName: emailId
+            AttributeType: S
+        KeySchema:
+          - AttributeName: emailId
+            KeyType: HASH
+        BillingMode: PAY_PER_REQUEST
     UsersTable:
       Type: AWS::DynamoDB::Table
       Properties:
@@ -136,14 +154,15 @@ functions:
     #       method: post
     #       cors: true
   processEmail:
-  handler: src/handlers/process-email.handler
-  environment:
-    GITHUB_TOKEN: ${ssm:/f26-risen-one/dev/github-token}
-  events:
-    - s3:
-        bucket: senior-project-ticket-emails
-        event: s3:ObjectCreated:*
-        existing: true
+    handler: src/handlers/process-email.handler
+    environment:
+      GITHUB_TOKEN: ${ssm:/f26-risen-one/dev/github-token}
+      PROCESSED_EMAILS_TABLE: !Ref ProcessedEmailsTable
+    events:
+      - s3:
+          bucket: senior-project-ticket-emails
+          event: s3:ObjectCreated:*
+          existing: true
 
   
 
